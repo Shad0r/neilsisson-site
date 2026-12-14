@@ -1,0 +1,5 @@
+/portfolio /#before 302
+/books / 302
+/books/* / 302
+/creator-research / 302
+/creator-research/* / 302

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neil Sisson</title>
+<meta name="description" content="Technology CMO &amp; AI Operator. Twenty years in marketing, nine in crypto. Host of Tokens & Coffee, builder of things.">
+<meta property="og:title" content="Neil Sisson">
+<meta property="og:description" content="Technology CMO &amp; AI Operator. Host of Tokens & Coffee.">
+<meta property="og:image" content="https://neilsisson.com/img/og.jpg">
+<meta property="og:url" content="https://neilsisson.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@neilsisson">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5B14'/%3E%3Cpath d='M7 13h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z' fill='%231C1612'/%3E%3Cpath d='M21 15h2a3 3 0 0 1 0 6h-2' fill='none' stroke='%231C1612' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: stacked full-width bands, each with its own material from Neil's world.
+   Orange hero = DePIN node network over grain. White = paper. Espresso band = coffee rings and steam.
+   Team = workshop pegboard with hanging tags. Waveform dividers from the podcast. Single light look by choice. */
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF; --ink:#1C1612; --muted:#6C625A; --rule:#EAE3DC;
+  --orange:#FF5B14; --orange-deep:#D24606; --orange-tint:#FFEFE6;
+  --espresso:#1F1510; --crema:#C9A37A; --on-dark:#F7EFE7; --on-dark-muted:#BFAE9E;
+  --kraft:#D7B386; --kraft-dark:#B48C5E; --tape:rgba(255,236,150,.86);
+  --display:'Unbounded','Arial Black',sans-serif;
+  --body:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --hand:'Kalam','Comic Sans MS',cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.58}
+a{color:inherit;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--orange-deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+::selection{background:var(--orange);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:22px;position:relative}
+.band{position:relative;isolation:isolate}
+.band:before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.07;pointer-events:none;z-index:-1}
+.paper{background:var(--paper)}
+.paper:before{opacity:.05}
+.hand{font-family:var(--hand)}
+.note{font-family:var(--hand);font-size:21px;line-height:1.2;color:var(--orange-deep)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:12px 20px;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{color:#fff}
+
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:6;padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding-block:22px}
+.logo{font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo .cup{width:26px;height:26px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:700;font-size:16px}
+.nav nav a{text-decoration:none;padding-block:3px;border-bottom:2.5px solid transparent}
+.nav nav a[aria-current="page"]{border-bottom-color:var(--ink)}
+.nav a:hover,.hero a:not(.btn):hover{color:#fff}
+.nav nav a:hover{border-bottom-color:#fff}
+
+/* hero */
+.hero{background:var(--orange);overflow:hidden}
+.hero:before{opacity:.16;mix-blend-mode:multiply}
+.hero .doodles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .ring{position:absolute;z-index:-1;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:end;padding-top:118px}
+.hero .copy{padding-bottom:70px}
+.place{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:22px}
+.place svg{width:16px;height:16px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(58px,9.4vw,124px);line-height:.9;letter-spacing:-.045em;margin:0 0 22px}
+.tag{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;line-height:1.15;margin:0 0 16px;background:#fff;display:inline-block;padding:6px 14px;transform:rotate(-1.5deg);box-shadow:4px 4px 0 var(--ink)}
+.lede{max-width:44ch;margin:0 0 28px;font-size:19px;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.photo{position:relative;justify-self:end;width:100%;max-width:520px;margin:0}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:620/744;filter:drop-shadow(0 18px 30px rgba(60,20,0,.35))}
+.photo .note{position:absolute;left:-30px;top:28%;color:var(--ink);transform:rotate(-8deg)}
+.photo .note svg{display:block;margin:2px 0 0 60px;width:70px;height:34px}
+.clock{position:absolute;right:22px;bottom:22px;z-index:3;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:14.5px;box-shadow:0 6px 16px rgba(0,0,0,.18);transform:rotate(1.5deg)}
+.clock b{color:var(--orange-deep);font-variant-numeric:tabular-nums}
+
+/* waveform divider */
+.wave{display:block;width:100%;height:48px;background:var(--paper)}
+
+/* worked with */
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px;padding-block:20px 28px}
+.strip .note{color:var(--muted);font-size:20px}
+.strip .names{display:flex;flex-wrap:wrap;gap:10px 36px}
+.strip .names span{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.03em;color:#A99E94}
+
+/* section heads */
+.sec{padding-block:92px}
+.head{margin-bottom:40px;position:relative}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(42px,6.4vw,76px);line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.head .note{display:block;margin-top:8px;transform:rotate(-1.5deg);transform-origin:left}
+
+/* today: index cards pinned to paper */
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.post{position:relative;background:#fff;border-radius:6px;padding:26px 22px 18px;min-width:0;
+  background-image:repeating-linear-gradient(#fff 0 31px,#E9EEF6 31px 32px);background-position:0 58px;
+  box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 22px rgba(60,30,10,.12)}
+.post:before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.post:nth-child(3n+1){transform:rotate(-1.6deg)}.post:nth-child(3n+2){transform:rotate(1.1deg) translateY(14px)}.post:nth-child(3n){transform:rotate(-.6deg)}
+.post .when{display:flex;justify-content:space-between;font-family:var(--hand);font-size:17px;color:var(--orange-deep);margin-bottom:10px}
+.post p{margin:0 0 12px;font-size:17.5px;line-height:32px;overflow-wrap:anywhere}
+.post a{font-weight:700;font-size:15px}
+.post a.linkchip{display:inline-block;margin:-4px 0 12px;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1.5px dashed #D9CFC5;border-radius:999px;padding:3px 11px}
+.post a.linkchip:hover{color:var(--orange-deep);border-color:var(--orange)}
+.post a.linkchip + a{display:block}
+.post a.xtag{display:inline-block;margin:0 0 12px;font-size:13.5px;font-weight:700;color:#fff;background:var(--orange);border-radius:999px;padding:4px 12px;text-decoration:none;transform:rotate(-1.5deg)}
+.post a.xtag:hover{background:var(--ink);color:#fff}
+.post a.xtag + a{display:block}
+.proto{margin-top:38px;color:var(--muted);font-size:15px;max-width:66ch}
+.proto b{color:var(--ink)}
+
+/* doing */
+.proj{display:grid;gap:22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px 28px;position:relative}
+.row.lead{background:var(--orange-tint);border-color:var(--orange)}
+.row .kind{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.chip{font-weight:700;font-size:13px;border-radius:999px;padding:3px 11px;background:#F2EDE8}
+.chip.live{background:#E3F5EA;color:#11743F}
+.chip.soon{background:var(--orange);color:#fff}
+.row h3{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:-.035em;margin:0 0 10px}
+.row p{margin:0;max-width:60ch;color:#463E37}
+.row .more{display:inline-block;margin-top:12px;font-weight:700}
+.row img{width:150px;height:150px;border-radius:16px;transform:rotate(3deg);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.row .stamp{font-family:var(--hand);font-weight:700;font-size:20px;color:var(--orange-deep);border:2.5px solid var(--orange-deep);border-radius:8px;padding:2px 12px;transform:rotate(-8deg);opacity:.85}
+
+/* espresso band */
+.espresso{background:var(--espresso);color:var(--on-dark);overflow:hidden}
+.espresso:before{opacity:.12}
+.espresso .ring{position:absolute;pointer-events:none;z-index:-1}
+.espresso .note{color:var(--crema)}
+.espresso h2{color:var(--on-dark)}
+
+/* team on pegboard */
+.peg{background-color:var(--kraft);overflow:hidden;
+  background-image:radial-gradient(circle at 50% 50%,#6B4A2A 0 3.5px,rgba(0,0,0,0) 4.5px),linear-gradient(135deg,rgba(255,255,255,.08),rgba(0,0,0,.06));
+  background-size:34px 34px,100% 100%;background-position:17px 17px,0 0}
+.peg:before{opacity:.16;mix-blend-mode:multiply}
+.peg .note{color:#5A3B1C}
+.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px;padding-top:24px}
+.tagcard{position:relative;background:#FFFDF8;border-radius:12px 12px 14px 14px;padding:30px 20px 20px;min-width:0;box-shadow:0 10px 18px rgba(60,35,10,.28);transform-origin:50% -26px}
+.tagcard:before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--kraft);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.tagcard:after{content:"";position:absolute;top:-26px;left:50%;width:2px;height:40px;margin-left:-1px;background:#5A3B1C;z-index:-1}
+.tagcard:nth-child(3n+1){transform:rotate(-2.5deg)}.tagcard:nth-child(3n+2){transform:rotate(1.5deg)}.tagcard:nth-child(3n){transform:rotate(-1deg)}
+@media (prefers-reduced-motion:no-preference){.tagcard{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.tagcard:hover{transform:rotate(0)}}
+.tagcard .role{font-family:var(--hand);font-size:18px;color:var(--orange-deep)}
+.tagcard .nm{font-family:var(--display);font-weight:900;font-size:34px;letter-spacing:-.04em;line-height:1;margin:2px 0 8px}
+.tagcard p{margin:0;color:#5D544C;font-size:16px}
+.tagcard .runs{display:block;margin-top:10px;font-size:13.5px;font-weight:600;color:#8A7A6B}
+.tagcard.tool{background:#2A1E16;color:#F7EFE7}.tagcard.tool p{color:#CDBBA9}.tagcard.tool .role{color:var(--crema)}
+.tagcard.me{background:var(--orange);color:var(--ink)} .tagcard.me p{color:var(--ink)} .tagcard.me .role{color:#fff}
+
+/* before this */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:56px}
+.stat{position:relative;background:#fff;border-radius:6px;padding:22px 18px 16px;box-shadow:0 8px 18px rgba(60,30,10,.12)}
+.stat:before{content:"";position:absolute;top:-10px;left:16px;width:64px;height:20px;background:var(--tape);transform:rotate(-4deg)}
+.stat:nth-child(even){transform:rotate(1.2deg)} .stat:nth-child(odd){transform:rotate(-1deg)}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(38px,4.6vw,56px);letter-spacing:-.05em;line-height:1;color:var(--orange-deep)}
+.stat span{font-family:var(--hand);font-size:18px;color:#5D544C;line-height:1.2;display:block;margin-top:6px}
+.jobs{list-style:none;margin:0;padding:0;max-width:900px}
+.jobs li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding-block:18px;border-top:2px dotted #D9CFC5}
+.jobs .yr{font-family:var(--hand);font-size:19px;color:var(--orange-deep);padding-top:2px}
+.jobs h3{margin:0;font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:-.03em}
+.jobs h3 span{font-family:var(--body);font-weight:500;font-size:16px;letter-spacing:0;color:var(--muted);margin-left:6px}
+.jobs p{margin:4px 0 0;color:#463E37;max-width:62ch}
+.quote{margin:52px 0 0;max-width:720px;position:relative;padding:28px 30px;background:var(--orange-tint);border-radius:20px}
+.quote p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.03em;line-height:1.2}
+.quote cite{display:block;font-family:var(--hand);font-style:normal;font-size:18px;color:var(--orange-deep);margin-top:10px}
+.quote:before{content:"\201C";position:absolute;top:-34px;left:18px;font-family:var(--display);font-weight:900;font-size:110px;line-height:1;color:var(--orange)}
+
+/* diary */
+.entry{max-width:740px;position:relative;background:#FBF6EF;color:var(--ink);border-radius:6px;padding:36px 36px 30px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-.6deg);
+  background-image:repeating-linear-gradient(transparent 0 33px,#E8DCCD 33px 34px);background-position:0 96px}
+.entry:after{content:"";position:absolute;inset:0;border-left:2px solid rgba(255,91,20,.35);left:52px;pointer-events:none}
+.entry .date{font-family:var(--hand);font-size:18px;color:var(--orange-deep)}
+.entry h3{font-family:var(--display);font-weight:900;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.04em;line-height:1;margin:6px 0 18px}
+.entry p{margin:0;font-size:18.5px;line-height:34px;max-width:58ch}
+.entry .sig{font-family:var(--hand);font-size:24px;margin-top:6px}
+.entry .stampd{position:absolute;top:22px;right:22px;font-family:var(--hand);font-weight:700;color:var(--orange-deep);border:2.5px solid var(--orange-deep);border-radius:6px;padding:0 10px;transform:rotate(8deg)}
+
+/* latest episode */
+.ep{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;max-width:1000px}
+.ep-thumb{display:block;border-radius:16px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.45);background:#000;border:6px solid #FBF6EF}
+.ep-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ep-copy .date{font-family:var(--hand);font-size:19px;color:var(--crema)}
+.ep-copy h3{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;line-height:1.02;margin:6px 0 14px;color:var(--on-dark)}
+.ep-copy p{margin:0 0 22px;color:var(--on-dark-muted);max-width:46ch}
+.ep-copy .btn.solid{background:var(--orange);color:#fff;border-color:var(--orange)}
+.ep-copy .btn.solid:hover{color:#fff;box-shadow:0 4px 0 #fff}
+@media (max-width:760px){.ep{grid-template-columns:1fr;gap:26px}}
+/* footer */
+footer{padding-block:90px 36px}
+.onair{display:inline-flex;align-items:center;gap:14px;background:var(--espresso);color:#fff;border-radius:14px;padding:12px 20px;margin-bottom:28px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--espresso)}
+.onair i{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px 2px rgba(255,91,20,.9)}
+@media (prefers-reduced-motion:no-preference){.onair i{animation:glow 2.2s ease-in-out infinite}}
+@keyframes glow{50%{box-shadow:0 0 3px 0 rgba(255,91,20,.4);opacity:.6}}
+.onair b{font-family:var(--display);font-weight:900;letter-spacing:.06em;font-size:15px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.small{margin-top:60px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--muted);border-top:2px dotted #D9CFC5;padding-top:18px;font-size:15px}
+
+/* challenges */
+.ch-hero .wrap{display:block;padding-top:124px;padding-bottom:72px}
+.ch-hero h1{font-size:clamp(52px,9vw,112px)}
+.ch-hero .lede{max-width:54ch}
+.challenge{position:relative;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:30px;box-shadow:8px 8px 0 var(--orange)}
+.challenge h3{font-family:var(--display);font-weight:900;font-size:clamp(30px,4.4vw,50px);letter-spacing:-.045em;line-height:.98;margin:10px 0 14px}
+.challenge > p{max-width:62ch;margin:0 0 18px;color:#463E37}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:26px 0 8px}
+.day{aspect-ratio:1;border-radius:10px;background:#F4EFEA;display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:20px;color:#B5AAA0}
+.day.done{background:var(--orange);color:#fff;transform:rotate(-3deg)}
+.day.next{background:#fff;border:2.5px dashed var(--orange);color:var(--orange-deep)}
+.log .item{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;border-top:2px dotted #D9CFC5;padding-block:14px}
+.log .item b{font-family:var(--hand);font-size:22px;color:var(--orange-deep)}
+.log .item p{margin:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.rule{position:relative;background:#fff;border-radius:6px;padding:24px 20px 18px;box-shadow:0 8px 18px rgba(60,30,10,.12)}
+.rule:before{content:"";position:absolute;top:-10px;left:18px;width:64px;height:20px;background:var(--tape);transform:rotate(-4deg)}
+.rule h4{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.04em;margin:0 0 4px}
+.rule p{margin:0;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:100px}
+  .hero .copy{padding-bottom:6px}
+  .photo{justify-self:center;max-width:380px}
+  .photo .note{left:-6px}
+  .feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tags{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .sec{padding-block:70px}
+  .feed,.tags,.rules{grid-template-columns:1fr}
+  .post:nth-child(n){transform:rotate(-.6deg)}
+  .row{grid-template-columns:1fr;padding:20px}
+  .row img{width:110px;height:110px}
+  .jobs li,.log .item{grid-template-columns:1fr;gap:2px}
+  .days{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .challenge{padding:20px}
+  .entry{padding:26px 22px 22px}
+  .entry:after{display:none}
+  .clock{right:12px;bottom:12px}
+  .photo .note{display:none}
+}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<!-- reusable coffee-ring + map pin shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+    <symbol id="ringS" viewBox="0 0 200 200"><g filter="url(#rough)" fill="none"><circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="7" opacity=".55"/><circle cx="100" cy="100" r="74" stroke="currentColor" stroke-width="2" opacity=".35"/><path d="M30 120 a72 72 0 0 0 40 52" stroke="currentColor" stroke-width="12" opacity=".35" stroke-linecap="round"/></g></symbol>
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+    <pattern id="doodle" width="320" height="320" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+      <g fill="none" stroke="#4A1600" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".26">
+        <!-- coffee cup + steam -->
+        <path d="M22 58h40v20a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z"/><path d="M62 64h6a8 8 0 0 1 0 16h-6"/><path d="M34 48c-4-6 4-8 0-14M46 48c-4-6 4-8 0-14"/>
+        <!-- microphone -->
+        <rect x="168" y="22" width="22" height="36" rx="11"/><path d="M160 46a19 19 0 0 0 38 0M179 65v12M169 77h20"/><path d="M174 32h10M174 40h10"/>
+        <!-- hammer -->
+        <path d="M244 168l36-36"/><path d="M268 118l20 20 9-9-20-20z"/>
+        <!-- code brackets -->
+        <path d="M54 150l-16 16 16 16M88 150l16 16-16 16M78 146l-10 40"/>
+        <!-- chair -->
+        <path d="M146 140v64M146 178h38M184 178v26M146 140c8-4 16-4 22 0"/>
+        <!-- waveform -->
+        <path d="M22 262v8M32 254v24M42 246v40M52 256v20M62 242v48M72 252v28M82 260v12"/>
+        <!-- robot head -->
+        <rect x="206" y="226" width="46" height="36" rx="9"/><circle cx="221" cy="242" r="3.5"/><circle cx="237" cy="242" r="3.5"/><path d="M220 253h18M229 226v-10"/><circle cx="229" cy="212" r="3.5"/>
+        <!-- pencil -->
+        <path d="M118 300l46-46 10 10-46 46-14 4z"/><path d="M156 262l10 10"/>
+        <!-- coffee bean -->
+        <ellipse cx="282" cy="62" rx="9" ry="13" transform="rotate(30 282 62)"/><path d="M276 52c6 6 6 14 0 20" transform="rotate(30 282 62)"/>
+        <!-- little sparks -->
+        <path d="M118 30v10M113 35h10M262 300v8M258 304h8M300 200v8M296 204h8"/>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h17v8a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill="#1C1612"/><path d="M22 14h2.5a3.5 3.5 0 0 1 0 7H22" fill="none" stroke="#1C1612" stroke-width="2.4"/><path d="M10 4c-1.5 2 1.5 3 0 5M15 3c-1.5 2 1.5 3 0 6" fill="none" stroke="#1C1612" stroke-width="2" stroke-linecap="round"/></svg>
+      Neil Sisson</a>
+    <nav aria-label="Main">
+      <a href="#top">Now</a>
+      <a href="#doing">Projects</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#before">Before this</a>
+      <a href="#elsewhere">Find me</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<main id="home">
+  <section class="band hero" id="top">
+    <svg class="doodles" aria-hidden="true"><rect width="100%" height="100%" fill="url(#doodle)" filter="url(#wobble)"/></svg>
+    <svg class="ring" style="width:300px;height:300px;left:-150px;bottom:-150px;color:#8A2E00" aria-hidden="true"><use href="#ringS"/></svg>
+    <div class="wrap">
+      <div class="copy">
+        <span class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" fill="#FF5B14"/><circle cx="12" cy="10" r="2.6" fill="#1C1612"/></svg>Ireland &amp; Canada</span>
+        <h1>Neil<br>Sisson</h1>
+        <p class="tag">Technology CMO &amp; AI Operator</p>
+        <p class="lede">Twenty years in marketing, nine of them in crypto. Now I build the AI that does the marketing. I love building anything, whether it's furniture or software. Father and husband are my two most important jobs.</p>
+        <div class="actions">
+          <a class="btn solid" href="#before">More about me</a>
+          <a class="btn" href="#today">What's new ↓</a>
+          <a class="btn" href="#challenges">Challenges</a>
+        </div>
+      </div>
+      <figure class="photo">
+        <span class="note">that's me<svg viewBox="0 0 70 34" aria-hidden="true"><path d="M3 6 C 22 4, 44 10, 60 26" fill="none" stroke="#1C1612" stroke-width="2.2" stroke-linecap="round"/><path d="M50 26 L61 27 L59 16" fill="none" stroke="#1C1612" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <img src="/img/neil.webp" alt="Neil Sisson, smiling, in a grey leather jacket" width="620" height="744">
+      </figure>
+    </div>
+    <span class="clock"><b id="clock">--:--</b> in Ireland<span id="clockNote"></span></span>
+  </section>
+
+  <svg class="wave" id="wave1" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+  <div class="band paper strip">
+    <div class="wrap">
+      <span class="note">where I've worked →</span>
+      <div class="names"><span>Hivello</span><span>UpBots</span><span>Loop Markets</span><span>Monetum</span><span>DePIN Coffee Hour</span></div>
+    </div>
+  </div>
+
+  <section class="band paper sec" id="today" style="background:#FAF7F3">
+    <div class="wrap">
+      <div class="head"><h2>Today</h2><span class="note">straight off my X, no editing</span></div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+
+  <section class="band paper sec" id="doing">
+    <div class="wrap">
+      <div class="head"><h2>What I'm doing</h2><span class="note">only things that are real. no waitlists.</span></div>
+      <div class="proj">
+        <article class="row">
+          <div><div class="kind"><span class="chip">Pre-revenue</span><span class="chip">AI employee app</span></div>
+            <h3>HyperSubstrate</h3><p>An AI employee platform, built as a SaaS app for small accountancy and bookkeeping firms. It isn't making money yet, but it's where I've put the most time and tokens this year.</p><a class="more" href="https://hypersubstrate.com">hypersubstrate.com →</a></div>
+          <span class="stamp">most tokens spent</span>
+        </article>
+        <article class="row lead">
+          <div><div class="kind"><span class="chip">Podcast</span></div>
+            <h3>Tokens &amp; Coffee</h3><p>My new show, and the follow-up to the DePIN Coffee Hour. Conversations about tokenised money, intelligence and assets. It's also where my #AIBusiness challenges live.</p><a class="more" href="https://x.com/tokensandcoffee">Follow the show →</a></div>
+          <img src="/img/tokens-and-coffee.jpg" alt="Tokens &amp; Coffee logo" width="150" height="150">
+        </article>
+        <article class="row">
+          <div><div class="kind"><span class="chip live">● Live</span><span class="chip">Side project</span></div>
+            <h3>Token Verdict</h3><p>A 100-point check on a token before it launches. I built it on my own and it runs on its own. Founders use it to fix weak spots; investors use it to find them.</p><a class="more" href="https://tokenverdict.com">tokenverdict.com →</a></div>
+          <span class="stamp">built solo</span>
+        </article>
+        <article class="row">
+          <div><div class="kind"><span class="chip live">● Live beta</span><span class="chip">Not-for-profit</span></div>
+            <h3>TheTally.eu</h3><p>Tracks what the EU actually votes on, bill by bill and politician by politician. Strictly non-partisan.</p></div>
+          <span class="stamp">non-partisan</span>
+        </article>
+        <article class="row">
+          <div><div class="kind"><span class="chip">Writing</span><span class="chip">Books</span></div>
+            <h3>Two books on the go</h3><p><b>Ruthlessly Pursuing Happy</b>: life lessons from someone who made every mistake possible. <b>Hypercharged Human</b>: what work looks like when it's one person and a team of AI agents.</p></div>
+          <span class="stamp">in progress</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band peg sec" id="team">
+    <div class="wrap">
+      <div class="head"><h2>The team</h2><span class="note">one human, a few agents, one pegboard</span></div>
+      <div class="tags" id="tags"></div>
+      <p class="note" style="margin-top:34px;color:#5A3B1C">the line-up changes a lot. the pegboard stays.</p>
+    </div>
+  </section>
+
+  <section class="band paper sec" id="before" style="background:#FAF7F3">
+    <div class="wrap">
+      <div class="head"><h2>Before this</h2><span class="note">twenty years in marketing, nine in web3</span></div>
+      <div class="stats">
+        <div class="stat"><b>4M+</b><span>podcast views in a year</span></div>
+        <div class="stat"><b>100K</b><span>nodes in under 6 months</span></div>
+        <div class="stat"><b>90s</b><span>for an IEO to sell out</span></div>
+        <div class="stat"><b>10x</b><span>token value as CMO</span></div>
+      </div>
+      <ul class="jobs">
+        <li><span class="yr">2025 – now</span><div><h3>DePIN Coffee Hour<span>creator &amp; host</span></h3><p>A weekly live show started with no budget and no audience. A year later it had over 4 million views and 100+ founder interviews. <a href="https://www.youtube.com/@DePINCoffeeHour/videos">YouTube</a> · <a href="https://open.spotify.com/show/3f3l3XNUsk7jNNqxtqHC9l">Spotify</a></p></div></li>
+        <li><span class="yr">2024 – 2026</span><div><h3>Hivello<span>CMO</span></h3><p>Took a DePIN aggregator from zero to 100,000 active nodes in under six months, through to its token launch.</p></div></li>
+        <li><span class="yr">2024</span><div><h3>Monetum<span>fractional CMO</span></h3><p>Made fiat-to-crypto payments make sense to small businesses that don't care about crypto.</p></div></li>
+        <li><span class="yr">2022 – 2023</span><div><h3>Loop Markets<span>CMO</span></h3><p>Five product launches across four continents with a team of 30+.</p></div></li>
+        <li><span class="yr">2020 – 2021</span><div><h3>UpBots<span>CMO</span></h3><p>Grew the team from 1 to 11. The IEO sold out in 90 seconds and the token went 10x.</p></div></li>
+      </ul>
+      <blockquote class="quote"><p>Neil doesn't run campaigns; he builds movements. No hype, just results.</p><cite>Simon Crean, Chief Product Officer, Hivello</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="band espresso sec" id="episode">
+    <svg class="ring" style="width:300px;height:300px;right:-60px;top:-70px;color:var(--crema)" aria-hidden="true"><use href="#ringS"/></svg>
+    <svg class="ring" style="width:180px;height:180px;right:16%;bottom:-50px;color:var(--crema);transform:rotate(60deg)" aria-hidden="true"><use href="#ringS"/></svg>
+    <div class="wrap">
+      <div class="head"><h2>On air</h2><span class="note">the latest from Tokens &amp; Coffee</span></div>
+      <article class="ep" id="ep">
+        <a class="ep-thumb" id="ep-link" href="https://www.youtube.com/@TokensAndCoffee"><img id="ep-img" src="/img/tokens-and-coffee.jpg" alt="Tokens &amp; Coffee" width="480" height="270"></a>
+        <div class="ep-copy">
+          <span class="date" id="ep-date">New show</span>
+          <h3 id="ep-title">Catch the latest episode</h3>
+          <p id="ep-text">Conversations about tokenised money, intelligence and assets. New episodes show up here automatically.</p>
+          <a class="btn solid" id="ep-cta" href="https://www.youtube.com/@TokensAndCoffee">Watch on YouTube</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- CHALLENGES -->
+<main id="challenges" hidden>
+  <section class="band hero ch-hero">
+    <svg class="doodles" aria-hidden="true"><rect width="100%" height="100%" fill="url(#doodle)" filter="url(#wobble)"/></svg>
+    <div class="wrap">
+      <span class="place">#AIBusiness · part of Tokens &amp; Coffee</span>
+      <h1>Challenges</h1>
+      <p class="lede">Each challenge is a small business idea, set up in public and built to be run by my AI agents. The point is to test ideas fast and find out what agents can actually run. Every step gets posted on X under #AIBusiness.</p>
+    </div>
+  </section>
+  <svg class="wave" id="wave2" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <section class="band paper sec" style="background:#FAF7F3">
+    <div class="wrap">
+      <article class="challenge">
+        <div class="facts"><span class="chip soon">Challenge 1 · running now</span><span class="chip">#AIBusiness</span></div>
+        <h3>30 days of kids' activity books</h3>
+        <p>My kids get through colouring books faster than I can buy them. So I'm making a brand of my own: colouring, mazes, puzzles and little quests, printed through Amazon KDP and sold on Etsy. The test: can agents make, list and run it with me only checking the work?</p>
+        <div class="facts"><span class="chip">Goal: an agent-run shop with real books for sale</span><span class="chip">Amazon KDP + Etsy</span><span class="chip"><span id="logged">0</span> of 30 days posted</span></div>
+        <div class="days" id="days" aria-label="30-day progress"></div>
+        <div class="log" id="daylog"></div>
+        <p class="proto" style="margin-top:16px">Every post tagged <b>#AIBusiness</b> on X becomes the next day here, automatically.</p>
+      </article>
+      <div class="rules">
+        <div class="rule"><h4>One idea</h4><p>A small business, set up from scratch. Thirty posts to get it running.</p></div>
+        <div class="rule"><h4>In public</h4><p>Every step goes on X under #AIBusiness, good days and bad ones.</p></div>
+        <div class="rule"><h4>Agent-run</h4><p>The goal is a business my agents can run, with me checking the work.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band paper" id="elsewhere">
+  <div class="wrap">
+    <div class="onair"><i aria-hidden="true"></i><b>ON AIR</b><span>Tokens &amp; Coffee</span></div>
+    <h2>Find me</h2>
+    <div class="socials">
+      <a class="btn" href="https://x.com/neilsisson">X</a>
+      <a class="btn" href="https://www.linkedin.com/in/neilsisson">LinkedIn</a>
+      <a class="btn" href="https://t.me/neilsisson">Telegram</a>
+      <a class="btn" href="https://github.com/Shad0r">GitHub</a>
+      <a class="btn" href="https://x.com/tokensandcoffee">Tokens &amp; Coffee</a>
+      <a class="btn" href="https://www.youtube.com/@TokensAndCoffee">YouTube</a>
+      <a class="btn" href="https://www.youtube.com/@DePINCoffeeHour/videos">DePIN Coffee Hour</a>
+      <a class="btn" href="https://open.spotify.com/show/3f3l3XNUsk7jNNqxtqHC9l">Spotify</a>
+    </div>
+    <div class="small"><span>© 2026 Neil Sisson</span><span class="hand" style="font-size:18px">made by hand, with a bit of help from the team</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tz='Europe/Dublin';
+  var dayF=new Intl.DateTimeFormat('en-IE',{weekday:'short',day:'numeric',month:'short',timeZone:tz});
+  var timeF=new Intl.DateTimeFormat('en-IE',{hour:'2-digit',minute:'2-digit',timeZone:tz});
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+  /* Team line-up. Edit this list when agents change. */
+  var team=[
+    {cls:'me',role:'human',nm:'Neil',p:'Plans the week, checks the work, takes the calls. Officially the bottleneck.'},
+    {role:'executive assistant',nm:'Donna',p:'My AI executive assistant. Keeps the plates spinning.',runs:'Hermes Agent · GPT Astra'},
+    {role:'web design & dev',nm:'Claude',p:'Designs and builds my websites, this one included.'},
+    {role:'operations',nm:'Grokbot',p:'Runs the day-to-day so things actually ship.'},
+    {role:'research',nm:'Hermione',p:'My second Hermes agent. Does the digging and reading.',runs:'Hermes Agent · open-source models'},
+    {cls:'tool',role:'design desk',nm:'Grok + Canva',p:'Not agents, just the tools I use for all my graphics.'}
+  ];
+  var tags=document.getElementById('tags');
+  team.forEach(function(m){var c=el('div','tagcard'+(m.cls?' '+m.cls:''));c.append(el('span','role',m.role),el('div','nm',m.nm),el('p',null,m.p));if(m.runs)c.append(el('span','runs',m.runs));tags.append(c)});
+
+  var X='https://x.com/neilsisson', TAG=/#AIBusiness\b/i;
+  function postUrl(p){return p.id?X+'/status/'+p.id:X}
+
+  function renderPosts(posts){
+    var feed=document.getElementById('feed');feed.textContent='';
+    if(!posts||!posts.length){
+      var a=el('article','post'),w=el('div','when');w.append(el('span',null,'Right now'),el('span',null,''));
+      var l=el('a',null,'Follow along on X →');l.href=X;
+      a.append(w,el('p',null,"Fresh posts from X land here every hour. If this card is showing, the next one's on its way."),l);feed.append(a);return;
+    }
+    posts.slice(0,3).forEach(function(p){
+      var d=new Date(p.t),a=el('article','post'),w=el('div','when');
+      w.append(el('span',null,dayF.format(d)),el('span',null,timeF.format(d)));
+      var l=el('a',null,'View on X →');l.href=postUrl(p);
+      a.append(w,el('p',null,p.x||'Shared something on X.'));
+      if(p.link){var lk=el('a','linkchip','↗ link in the post');lk.href=postUrl(p);a.append(lk)}
+      if(TAG.test(p.x)){var tg=el('a','xtag','#AIBusiness · see the challenge →');tg.href='#challenges';a.append(tg)}
+      a.append(l);feed.append(a);
+    });
+  }
+
+  function renderChallenge(list){
+    list=(list||[]).slice().sort(function(a,b){return new Date(a.t)-new Date(b.t)}).slice(0,30);
+    var days=document.getElementById('days');days.textContent='';
+    for(var i=1;i<=30;i++)days.append(el('div','day'+(i<=list.length?' done':'')+(i===list.length+1?' next':''),i));
+    document.getElementById('logged').textContent=list.length;
+    var dl=document.getElementById('daylog');dl.textContent='';
+    if(!list.length){var e=el('div','item');e.append(el('b',null,'day 1'),el('p',null,'Lands here with the first #AIBusiness post.'));dl.append(e);return}
+    list.map(function(p,i){return {d:i+1,p:p}}).reverse().forEach(function(e){
+      var r=el('div','item'),t=el('p');var a=el('a',null,e.p.x.replace(/\s*#AIBusiness\b/ig,'').trim());a.href=postUrl(e.p);a.style.textDecoration='none';t.append(a);
+      r.append(el('b',null,'day '+e.d),t);dl.append(r);
+    });
+  }
+
+  function renderEpisode(ep){
+    if(!ep||!ep.id)return;
+    var url='https://www.youtube.com/watch?v='+ep.id;
+    document.getElementById('ep-link').href=url;document.getElementById('ep-cta').href=url;
+    var img=document.getElementById('ep-img');img.src='https://i.ytimg.com/vi/'+ep.id+'/hqdefault.jpg';img.alt=ep.title;
+    document.getElementById('ep-title').textContent=ep.title;
+    document.getElementById('ep-date').textContent='Latest episode · '+dayF.format(new Date(ep.t));
+    document.getElementById('ep-text').textContent='Conversations about tokenised money, intelligence and assets.';
+  }
+
+  renderPosts([]);renderChallenge([]);
+  fetch('/api/feed').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;renderPosts(d.posts);renderChallenge(d.challenge);renderEpisode(d.episode);
+  }).catch(function(){});
+
+  /* podcast waveform dividers */
+  function wave(id,seed){
+    var s=document.getElementById(id);if(!s)return;var n=150,w=1200/n,h='',r=seed;
+    for(var i=0;i<n;i++){r=(r*9301+49297)%233280;var v=r/233280;var env=Math.sin(i/n*Math.PI)*.7+.3;var bh=Math.max(4,(.25+v*.75)*env*44);
+      h+='<rect x="'+(i*w+1).toFixed(1)+'" y="'+(24-bh/2).toFixed(1)+'" width="'+(w-2.4).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="1.5" fill="#FF5B14" opacity="'+(.45+v*.55).toFixed(2)+'"/>'}
+    s.innerHTML=h;
+  }
+  wave('wave1',7);wave('wave2',19);
+
+  function tick(){
+    var now=new Date();document.getElementById('clock').textContent=timeF.format(now);
+    var h=+new Intl.DateTimeFormat('en-IE',{hour:'numeric',hourCycle:'h23',timeZone:tz}).format(now);
+    document.getElementById('clockNote').textContent=h<7?' · asleep':h<9?' · school run':h<18?' · building something':h<21?' · family time':' · the AIs are on night shift';
+  }
+  tick();setInterval(tick,30000);
+
+  var home=document.getElementById('home'),ch=document.getElementById('challenges');
+  function route(){
+    var isCh=location.hash==='#challenges';home.hidden=isCh;ch.hidden=!isCh;
+    document.querySelectorAll('.nav nav a').forEach(function(a){var h=a.getAttribute('href');if(isCh?h==='#challenges':h==='#top')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(isCh){window.scrollTo(0,0)}else{var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.id!=='top')t.scrollIntoView();else window.scrollTo(0,0)}
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+
+</body>
+</html>
